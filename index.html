@@ -119,7 +119,7 @@ body {
   display: grid;
   grid-template-columns: minmax(155px, 190px) minmax(0, 1fr);
   column-gap: 24px;
-  row-gap: 0;
+  row-gap: 11px;
 }
 .event { display: contents; }
 .time, .details {
@@ -602,6 +602,7 @@ const translations = {
       ["Thai Traditional Performance – 4th Show"],
       ["Duo Band Live Music"],
       ["Thai Traditional Performance – 5th Show"],
+      ["Duo Band Live Music"],
       ["Thai Traditional Performance – 6th Show"],
       ["Duo Band Live Music"],
       ["Countdown · Happy New Year 2027"]
@@ -623,6 +624,7 @@ const translations = {
       ["Традиционное тайское представление – 4-е шоу"],
       ["Живая музыка в исполнении дуэта"],
       ["Традиционное тайское представление – 5-е шоу"],
+      ["Живая музыка в исполнении дуэта"],
       ["Традиционное тайское представление – 6-е шоу"],
       ["Живая музыка в исполнении дуэта"],
       ["Обратный отсчёт · С Новым 2027 годом!"]
@@ -644,6 +646,7 @@ const translations = {
       ["泰国传统表演 · 第四场"],
       ["双人乐队现场音乐"],
       ["泰国传统表演 · 第五场"],
+      ["双人乐队现场音乐"],
       ["泰国传统表演 · 第六场"],
       ["双人乐队现场音乐"],
       ["新年倒计时 · 迎接2027年"]
@@ -666,7 +669,8 @@ const times = [
   "18:30 – 19:15", "19:15 – 20:20", "20:20 – 20:40",
   "20:40 – 21:00", "21:00 – 21:10", "21:10 – 21:20",
   "21:20 – 21:30", "21:30 – 22:10", "22:10 – 22:20",
-  "22:20 – 22:30", "22:30 – 23:55", "23:55 – 23:59"
+  "22:20 – 23:00", "23:00 – 23:20", "23:20 – 23:55",
+  "23:55 – 23:59"
 ];
 const NEW_YEAR_TARGET = new Date("2027-01-01T00:00:00+07:00").getTime();
 function updateCountdownLanguage(lang) {
