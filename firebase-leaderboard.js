@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
-import { firebaseConfig } from "./firebase-config.js?v=20261227-newyear2027";
+import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast, get } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+import { firebaseConfig } from "./firebase-config.js?v=20261227-top10verify";
 
 // New Year 2027 uses its own path. Existing Christmas scores at /scores remain untouched.
 const SCORE_PATH = "new-year-2027/scores";
@@ -48,11 +48,14 @@ if (!configured) {
     });
 
     const topQuery = query(ref(db, SCORE_PATH), orderByChild("score"), limitToLast(10));
-    onValue(topQuery, snapshot => {
+    const rowsFromSnapshot = snapshot => {
       const rows = [];
       snapshot.forEach(child => rows.push(child.val()));
       rows.sort((a, b) => Number(b.score) - Number(a.score) || Number(a.createdAt || 0) - Number(b.createdAt || 0));
-      emitRows(rows.slice(0, 10));
+      return rows.slice(0, 10);
+    };
+    onValue(topQuery, snapshot => {
+      emitRows(rowsFromSnapshot(snapshot));
       emitStatus("connected");
     }, error => {
       console.error("New Year leaderboard read failed:", error);
@@ -68,12 +71,25 @@ if (!configured) {
         if (!user) throw new Error("Anonymous user is not signed in");
         const safeScore = Math.max(0, Math.min(1000, Math.floor(Number(score) || 0)));
         const safeName = String(name || "Guest").replace(/[<>]/g, "").trim().slice(0, 18) || "Guest";
-        await set(ref(db, `${SCORE_PATH}/${user.uid}`), {
+        const scoreRecord = {
           uid: user.uid,
           name: safeName,
           score: safeScore,
           createdAt: Date.now()
-        });
+        };
+        const playerRef = ref(db, `${SCORE_PATH}/${user.uid}`);
+        await set(playerRef, scoreRecord);
+
+        // Verify the exact record and refresh the top 10 before reporting success.
+        const savedSnapshot = await get(playerRef);
+        if (!savedSnapshot.exists()) throw new Error("Saved score could not be verified in Firebase");
+        const savedRecord = savedSnapshot.val();
+        if (savedRecord.uid !== user.uid || Number(savedRecord.score) !== safeScore) {
+          throw new Error("Firebase returned a different score than the one submitted");
+        }
+        const topSnapshot = await get(topQuery);
+        emitRows(rowsFromSnapshot(topSnapshot));
+        emitStatus("connected");
       },
       newRound: async () => {
         await authPromise;

@@ -77,3 +77,11 @@ This package contains the New Year 2027 game page, Firebase config, New Year sco
 - Each anonymous UID can submit one record. The browser game requests a fresh anonymous UID when a new round starts.
 - Public read access is enabled for the leaderboard. Writes require a signed-in user writing only their own UID, with field validation and a 0–1000 score limit.
 - Because the score is calculated in the browser, this is suitable for a fun event leaderboard, not a high-value prize contest without server-side score verification.
+
+
+## Top 10 display behavior
+
+- The game and TV screen always show 10 ranking positions.
+- Only real player records show a name and score; unused positions show a dash.
+- After Save Score, the integration verifies the saved UID and score by reading the exact Firebase record, then fetches the latest Top 10 query before reporting success.
+- The live count (for example, `1/10`) indicates how many real scores are currently stored. Ten actual scores require ten successful submissions from unique anonymous player sessions.

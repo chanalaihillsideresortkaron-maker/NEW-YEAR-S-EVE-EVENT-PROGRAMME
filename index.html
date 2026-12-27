@@ -664,6 +664,7 @@ body.location-open { overflow: hidden; }
 .leaderboard-list .rank{flex:0 0 22px;color:#9b762d;font-weight:800}
 .leaderboard-list .player{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leaderboard-list .points{flex:0 0 auto;color:#6c171b;font-weight:800;font-variant-numeric:tabular-nums}
+.leaderboard-list li.is-empty{opacity:.48;border-bottom-style:dashed}
 .leaderboard-empty{grid-column:1/-1;color:#897d67;font-style:italic}
 .leaderboard-note{margin:7px 0 0;color:#897d67;font-size:10px}
 @media(max-width:520px){.leaderboard-list{grid-template-columns:1fr}.score-save-row{flex-wrap:wrap}.score-save-row button{width:100%}}
@@ -1393,13 +1394,15 @@ setLanguage(initialLanguage);
         if (!rows.length) {
           const empty = document.createElement("li"); empty.className = "leaderboard-empty"; empty.textContent = words().empty; leaderboardEl.appendChild(empty); return;
         }
-        rows.forEach((entry,index) => {
-          const li=document.createElement("li");
-          const rank=document.createElement("span"); rank.className="rank"; rank.textContent=String(index+1)+".";
-          const name=document.createElement("span"); name.className="player"; name.textContent=entry.name;
-          const points=document.createElement("span"); points.className="points"; points.textContent=String(entry.score)+" pts";
-          li.append(rank,name,points); leaderboardEl.appendChild(li);
-        });
+        for (let index = 0; index < 10; index++) {
+          const entry = rows[index];
+          const li = document.createElement("li");
+          if (!entry) li.classList.add("is-empty");
+          const rank = document.createElement("span"); rank.className = "rank"; rank.textContent = String(index + 1).padStart(2, "0");
+          const name = document.createElement("span"); name.className = "player"; name.textContent = entry ? (entry.name || "Guest") : "—";
+          const points = document.createElement("span"); points.className = "points"; points.textContent = entry ? String(entry.score) + " pts" : "—";
+          li.append(rank, name, points); leaderboardEl.appendChild(li);
+        }
       }
       document.addEventListener("newyear-top10-update", event => {
         leaderboardRows = Array.isArray(event.detail && event.detail.rows) ? event.detail.rows : [];
@@ -1408,7 +1411,7 @@ setLanguage(initialLanguage);
       document.addEventListener("newyear-db-status", event => {
         if (leaderboardNote) {
           const status = event.detail && event.detail.status;
-          leaderboardNote.textContent = status === "connected" ? words().live : status === "not-configured" ? words().notConnected : status === "error" ? words().submitError : words().connecting;
+          leaderboardNote.textContent = status === "connected" ? words().live + " • " + leaderboardRows.length + "/10" : status === "not-configured" ? words().notConnected : status === "error" ? words().submitError : words().connecting;
         }
       });
       function updateLeaderboardLanguage() {
@@ -1416,7 +1419,7 @@ setLanguage(initialLanguage);
         if (playerLabel) playerLabel.textContent=words().enterName;
         if (saveScoreButton) saveScoreButton.textContent=words().save;
         if (playerNameInput) playerNameInput.placeholder=words().yourName;
-        if (leaderboardNote) leaderboardNote.textContent = window.newYearFirebaseStatus === "connected" ? words().live : window.newYearFirebaseStatus === "not-configured" ? words().notConnected : window.newYearFirebaseStatus === "error" ? words().submitError : words().connecting;
+        if (leaderboardNote) leaderboardNote.textContent = window.newYearFirebaseStatus === "connected" ? words().live + " • " + leaderboardRows.length + "/10" : window.newYearFirebaseStatus === "not-configured" ? words().notConnected : window.newYearFirebaseStatus === "error" ? words().submitError : words().connecting;
         renderLeaderboard();
       }
 
@@ -1685,6 +1688,6 @@ setLanguage(initialLanguage);
       startGame();
     })();
   </script>
-<script type="module" src="./firebase-leaderboard.js?v=20261227-newyear2027"></script>
+<script type="module" src="./firebase-leaderboard.js?v=20261227-top10verify"></script>
 </body>
 </html>
