@@ -1401,11 +1401,11 @@ setLanguage(initialLanguage);
           li.append(rank,name,points); leaderboardEl.appendChild(li);
         });
       }
-      document.addEventListener("christmas-top10-update", event => {
+      document.addEventListener("newyear-top10-update", event => {
         leaderboardRows = Array.isArray(event.detail && event.detail.rows) ? event.detail.rows : [];
         renderLeaderboard();
       });
-      document.addEventListener("christmas-db-status", event => {
+      document.addEventListener("newyear-db-status", event => {
         if (leaderboardNote) {
           const status = event.detail && event.detail.status;
           leaderboardNote.textContent = status === "connected" ? words().live : status === "not-configured" ? words().notConnected : status === "error" ? words().submitError : words().connecting;
@@ -1416,7 +1416,7 @@ setLanguage(initialLanguage);
         if (playerLabel) playerLabel.textContent=words().enterName;
         if (saveScoreButton) saveScoreButton.textContent=words().save;
         if (playerNameInput) playerNameInput.placeholder=words().yourName;
-        if (leaderboardNote) leaderboardNote.textContent = window.christmasFirebaseStatus === "connected" ? words().live : window.christmasFirebaseStatus === "not-configured" ? words().notConnected : window.christmasFirebaseStatus === "error" ? words().submitError : words().connecting;
+        if (leaderboardNote) leaderboardNote.textContent = window.newYearFirebaseStatus === "connected" ? words().live : window.newYearFirebaseStatus === "not-configured" ? words().notConnected : window.newYearFirebaseStatus === "error" ? words().submitError : words().connecting;
         renderLeaderboard();
       }
 
@@ -1610,7 +1610,7 @@ setLanguage(initialLanguage);
       function startGame() {
         // A new round resets score/time; resuming a paused round keeps both.
         if (!hasStarted || gameOver) {
-          if (hasStarted && gameOver && window.christmasLeaderboard) window.christmasLeaderboard.newRound().catch(console.warn);
+          if (hasStarted && gameOver && window.newYearLeaderboard) window.newYearLeaderboard.newRound().catch(console.warn);
           score = 0;
           remaining = ROUND_SECONDS;
           elapsedSeconds = 0;
@@ -1655,13 +1655,13 @@ setLanguage(initialLanguage);
         event.preventDefault();
         if (!gameOver || scoreSaved) return;
         const name = (playerNameInput && playerNameInput.value.trim() || "Guest").replace(/[<>]/g, "").slice(0,18) || "Guest";
-        if (!window.christmasLeaderboard || !window.christmasLeaderboard.isReady()) {
+        if (!window.newYearLeaderboard) {
           statusEl.textContent = words().notConnected;
           return;
         }
         if (saveScoreButton) saveScoreButton.disabled = true;
         try {
-          await window.christmasLeaderboard.submit(name, score);
+          await window.newYearLeaderboard.submit(name, score);
           scoreSaved = true;
           scoreForm.hidden = true;
           statusEl.textContent = words().saved;
@@ -1685,6 +1685,6 @@ setLanguage(initialLanguage);
       startGame();
     })();
   </script>
-<script type="module" src="./firebase-leaderboard.js?v=20261210-firebase2"></script>
+<script type="module" src="./firebase-leaderboard.js?v=20261227-newyear2027"></script>
 </body>
 </html>
