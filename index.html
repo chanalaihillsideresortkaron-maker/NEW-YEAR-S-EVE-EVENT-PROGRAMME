@@ -609,6 +609,31 @@ body.location-open { overflow: hidden; }
 .game-toggle:hover{background:#8a2429}
 .game-status{color:#655638;font-size:12px;font-weight:700;line-height:1.35}
 .gift-layer{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
+.chanalai-power-panel{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;width:158px;padding:12px 10px;border:1.5px solid #c6a45e;border-radius:13px;background:linear-gradient(145deg,#fffaf0f5,#f1e3c4f2);box-shadow:0 7px 24px #4c351d35;text-align:center;color:#6c171b;pointer-events:auto;backdrop-filter:blur(5px)}
+.power-panel-title{font:900 13px/1.2 Arial,sans-serif;letter-spacing:.12em;color:#6c171b}
+.power-panel-hint{margin:5px 0 8px;font:700 10px/1.25 Arial,sans-serif;color:#76613b}
+.power-letter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;justify-items:center}
+.power-letter-slot{display:flex;align-items:center;justify-content:center;width:27px;height:29px;border:1px dashed #c6a45e;border-radius:6px;background:#fffdf6;color:#b89b61;font:800 16px/1 Georgia,serif}
+.power-letter-slot.filled{border-style:solid;background:linear-gradient(145deg,#fff2c9,#e4c477);color:#6c171b;box-shadow:inset 0 1px 2px #fff,0 2px 4px #8a692a33}
+.power-progress{margin:7px 0 5px;font:800 11px/1 Arial,sans-serif;color:#755b2c;font-variant-numeric:tabular-nums}
+.power-blast-button{width:100%;padding:8px 5px;border:1px solid #8d1824;border-radius:8px;background:linear-gradient(135deg,#9d1f2b,#64121c);color:#fff;font:900 11px/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 9px #6c171b44;animation:powerReadyPulse 1.1s ease-in-out infinite alternate}
+.power-blast-button[hidden]{display:none}
+.power-blast-button:active{transform:scale(.96)}
+.power-panel-status{margin-top:6px;font:600 9px/1.25 Arial,sans-serif;color:#8b7447}
+.falling-chanalai-letter{position:absolute;top:-66px;z-index:16;display:flex;align-items:center;justify-content:center;width:44px;height:48px;border:2px solid #9d792f;border-radius:11px;background:linear-gradient(145deg,#fff8df,#d9b45f 85%);color:#6c171b;font:900 25px/1 Georgia,serif;text-shadow:0 1px #fff;box-shadow:0 5px 12px #2b1c0c55,inset 0 2px 3px #fff;cursor:pointer;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;animation:chanalaiLetterDrop 7.4s linear forwards}
+.falling-chanalai-letter:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.falling-chanalai-letter.collected{animation:letterCatchPop .48s ease-out forwards!important;pointer-events:none}
+.gift-blast-burst{position:absolute;z-index:35;display:flex;flex-direction:column;align-items:center;gap:0;transform:translate(-50%,-50%);pointer-events:none;animation:giftBlastPop .85s ease-out forwards;filter:drop-shadow(0 3px 4px #4a1a15aa)}
+.gift-blast-burst span{font-size:clamp(29px,4vw,45px);line-height:1}
+.gift-blast-burst b{margin-top:-3px;padding:2px 7px;border-radius:12px;background:#fff8dc;border:1px solid #d3a746;color:#17633f;font:900 13px/1 Arial,sans-serif}
+.screen-blast-flash{position:fixed;inset:0;z-index:32;pointer-events:none;background:radial-gradient(circle at center,#fff9cfaa 0,#f6d36e55 25%,#f04a2c22 48%,transparent 72%);animation:screenBlastFlash .55s ease-out forwards}
+@keyframes chanalaiLetterDrop{from{transform:translateY(-12px) rotate(-12deg)}to{transform:translateY(calc(100vh + 100px)) rotate(18deg)}}
+@keyframes letterCatchPop{0%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(1.45) rotate(12deg)}100%{opacity:0;transform:scale(.2) translateY(-30px)}}
+@keyframes giftBlastPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-18deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(10deg)}100%{opacity:0;transform:translate(-50%,-75%) scale(1.8) rotate(22deg)}}
+@keyframes screenBlastFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes powerReadyPulse{from{box-shadow:0 0 0 0 #c7923d66,0 3px 9px #6c171b44}to{box-shadow:0 0 0 5px #c7923d00,0 3px 13px #6c171b66}}
+@media(max-width:700px){.chanalai-power-panel{top:auto;right:7px;bottom:10px;transform:none;width:128px;padding:8px 7px;border-radius:10px}.power-panel-title{font-size:11px}.power-panel-hint{font-size:9px;margin:4px 0 6px}.power-letter-grid{gap:3px}.power-letter-slot{width:23px;height:24px;font-size:14px}.power-progress{margin:5px 0 4px}.power-blast-button{padding:7px 3px;font-size:10px}.power-panel-status{font-size:8px;margin-top:4px}.falling-chanalai-letter{width:39px;height:43px;font-size:23px}}
+
 .falling-gift{position:absolute;top:-105px;pointer-events:auto;animation-name:giftDrop;animation-timing-function:linear;animation-fill-mode:forwards;filter:drop-shadow(0 5px 4px #24170745)}
 .falling-gift.small{width:42px;height:43px}
 .falling-gift.large{width:63px;height:65px}
@@ -804,6 +829,17 @@ body.location-open { overflow: hidden; }
       </div>
     </section>
   </main>
+  <aside class="chanalai-power-panel" id="chanalaiPowerPanel" aria-label="CHANALAI letter collection">
+    <div class="power-panel-title" id="powerPanelTitle">CHANALAI POWER</div>
+    <div class="power-panel-hint" id="powerPanelHint">Collect all 8 letters</div>
+    <div class="power-letter-grid" id="powerLetterGrid" aria-live="polite">
+      <span class="power-letter-slot">·</span><span class="power-letter-slot">·</span><span class="power-letter-slot">·</span><span class="power-letter-slot">·</span>
+      <span class="power-letter-slot">·</span><span class="power-letter-slot">·</span><span class="power-letter-slot">·</span><span class="power-letter-slot">·</span>
+    </div>
+    <div class="power-progress" id="powerProgress">0 / 8</div>
+    <button type="button" class="power-blast-button" id="powerBlastButton" hidden>💥 BLAST GIFTS</button>
+    <div class="power-panel-status" id="powerPanelStatus">Catch the falling letters</div>
+  </aside>
   <div class="gift-layer" id="giftLayer" aria-label="Falling New Year gifts"></div>
 <script>
 const translations = {
@@ -1344,6 +1380,13 @@ setLanguage(initialLanguage);
       const leaderboardTitle = document.getElementById("giftLeaderboardTitle");
       const playerLabel = document.getElementById("giftPlayerLabel");
       const leaderboardNote = document.getElementById("giftLeaderboardNote");
+      const powerPanel = document.getElementById("chanalaiPowerPanel");
+      const powerPanelTitle = document.getElementById("powerPanelTitle");
+      const powerPanelHint = document.getElementById("powerPanelHint");
+      const powerPanelStatus = document.getElementById("powerPanelStatus");
+      const powerProgress = document.getElementById("powerProgress");
+      const powerBlastButton = document.getElementById("powerBlastButton");
+      const powerLetterSlots = powerPanel ? Array.from(powerPanel.querySelectorAll(".power-letter-slot")) : [];
       if (!layer || !scoreEl || !statusEl || !toggle || !timerEl || !timerBar || !timerCard) return;
 
       const ROUND_SECONDS = 60;
@@ -1354,19 +1397,22 @@ setLanguage(initialLanguage);
           start:"Start Game", pause:"Pause Game", resume:"Resume Game", replay:"Play Again",
           ready:"Game started! Catch the falling Chanalai flower logo for +4 seconds.", paused:"Game paused.",
           expired:"Time's up! Final score: {score}", leaderboard:"🏆 TOP 10 HIGH SCORES", enterName:"Enter your name to save your score", save:"Save Score", yourName:"Your name", saved:"Score saved to the leaderboard!", empty:"No scores yet — be the first!", local:"Scores are saved on this device/browser.", live:"LIVE shared leaderboard • Firebase", connecting:"Connecting to the shared leaderboard…", notConnected:"Firebase setup required — see SETUP-FIREBASE.md", submitError:"Could not submit score. Check the connection and try again.", final:"Your final score: {score}",
-          toy:"Teddy! +{points} points", flower:"Chanalai Flower! +{seconds}s", bomb:"OH NO! −{points} points • −{seconds}s"
+          toy:"Teddy! +{points} points", flower:"Chanalai Flower! +{seconds}s", bomb:"OH NO! −{points} points • −{seconds}s",
+          powerHint:"Collect all 8 letters", powerStatus:"Catch the falling letters", blastButton:"💥 BLAST GIFTS", powerReady:"CHANALAI complete! Blast is ready!", letterCaught:"Letter {letter} collected", blastEmpty:"No prize gifts on screen yet.", blasted:"BOOM! +{points} bonus points!"
         },
         ru: {
           start:"Начать игру", pause:"Пауза", resume:"Продолжить", replay:"Играть снова",
           ready:"Игра началась! Ловите падающий цветок-логотип Chanalai: +4 секунды.", paused:"Игра на паузе.",
           expired:"Время вышло! Итоговый счёт: {score}", leaderboard:"🏆 10 ЛУЧШИХ РЕЗУЛЬТАТОВ", enterName:"Введите имя, чтобы сохранить результат", save:"Сохранить", yourName:"Ваше имя", saved:"Результат сохранён!", empty:"Пока нет результатов — станьте первым!", local:"Результаты сохраняются в этом браузере на этом устройстве.", live:"Общий рейтинг обновляется в реальном времени • Firebase", connecting:"Подключение к общему рейтингу…", notConnected:"Требуется настройка Firebase — см. SETUP-FIREBASE.md", submitError:"Не удалось отправить результат. Проверьте подключение.", final:"Ваш результат: {score}",
-          toy:"Мишка! +{points} очк.", flower:"Цветок Chanalai! +{seconds} сек.", bomb:"О НЕТ! −{points} очк. • −{seconds} сек."
+          toy:"Мишка! +{points} очк.", flower:"Цветок Chanalai! +{seconds} сек.", bomb:"О НЕТ! −{points} очк. • −{seconds} сек.",
+          powerHint:"Соберите все 8 букв", powerStatus:"Ловите падающие буквы", blastButton:"💥 ВЗОРВАТЬ ПОДАРКИ", powerReady:"CHANALAI собран! Взрыв готов!", letterCaught:"Буква {letter} собрана", blastEmpty:"На экране нет подарков с очками.", blasted:"БА-БАХ! Бонус +{points} очк.!"
         },
         zh: {
           start:"开始游戏", pause:"暂停游戏", resume:"继续游戏", replay:"再玩一次",
           ready:"游戏已开始！接住从上方落下的 Chanalai 花朵标志可增加4秒。", paused:"游戏已暂停。",
           expired:"时间到！最终得分：{score}", leaderboard:"🏆 最高分 TOP 10", enterName:"输入姓名以保存成绩", save:"保存成绩", yourName:"您的姓名", saved:"成绩已保存！", empty:"暂无成绩，成为第一个记录者吧！", local:"成绩保存在此设备的浏览器中。", live:"Firebase 实时共享排行榜", connecting:"正在连接共享排行榜…", notConnected:"需要配置 Firebase — 请查看 SETUP-FIREBASE.md", submitError:"提交失败，请检查网络连接后重试。", final:"您的最终得分：{score}",
-          toy:"玩偶！+{points}分", flower:"Chanalai 花朵！+{seconds}秒", bomb:"糟糕！−{points}分 • −{seconds}秒"
+          toy:"玩偶！+{points}分", flower:"Chanalai 花朵！+{seconds}秒", bomb:"糟糕！−{points}分 • −{seconds}秒",
+          powerHint:"收集全部8个字母", powerStatus:"接住掉落的字母", blastButton:"💥 引爆礼盒", powerReady:"CHANALAI 已集齐！可以引爆！", letterCaught:"已收集字母 {letter}", blastEmpty:"屏幕上暂时没有可得分的礼盒。", blasted:"轰！额外获得 {points} 分！"
         }
       };
 
@@ -1379,10 +1425,46 @@ setLanguage(initialLanguage);
       let gameOver = false;
       let spawnTimer = null;
       let flowerSpawnTimer = null;
+      let letterSpawnTimer = null;
       let countdownTimer = null;
+      const CHANALAI_LETTERS = "CHANALAI".split("");
+      let collectedLetters = [];
       let language = document.documentElement.lang || "en";
       const palette = ["#b92932", "#17633f", "#315c9a", "#9b6b20", "#75418a"];
       const words = () => gameText[language] || gameText.en;
+      function getMissingChanalaiLetters() {
+        const missing = CHANALAI_LETTERS.slice();
+        collectedLetters.forEach(letter => {
+          const index = missing.indexOf(letter);
+          if (index >= 0) missing.splice(index, 1);
+        });
+        return missing;
+      }
+      function updateChanalaiPanel() {
+        if (!powerPanel) return;
+        const remaining = collectedLetters.slice();
+        powerLetterSlots.forEach((slot, index) => {
+          const target = CHANALAI_LETTERS[index];
+          const found = remaining.indexOf(target);
+          const filled = found >= 0;
+          slot.textContent = filled ? target : "·";
+          slot.classList.toggle("filled", filled);
+          if (filled) remaining.splice(found, 1);
+        });
+        if (powerProgress) powerProgress.textContent = collectedLetters.length + " / " + CHANALAI_LETTERS.length;
+        const complete = collectedLetters.length >= CHANALAI_LETTERS.length;
+        if (powerBlastButton) {
+          powerBlastButton.hidden = !complete;
+          powerBlastButton.textContent = words().blastButton;
+        }
+        if (powerPanelHint) powerPanelHint.textContent = complete ? words().powerReady : words().powerHint;
+        if (powerPanelStatus) powerPanelStatus.textContent = complete ? words().powerReady : words().powerStatus;
+        powerPanel.classList.toggle("power-complete", complete);
+      }
+      function updateChanalaiLanguage() {
+        if (powerPanelTitle) powerPanelTitle.textContent = "CHANALAI POWER";
+        updateChanalaiPanel();
+      }
       let leaderboardRows = [];
       let scoreSaved = false;
 
@@ -1441,6 +1523,7 @@ setLanguage(initialLanguage);
         language = gameText[lang] ? lang : "en";
         updateButton();
         updateLeaderboardLanguage();
+        updateChanalaiLanguage();
       }
       document.addEventListener("programme-language-change", event => {
         setLanguage(event.detail && event.detail.lang);
@@ -1449,6 +1532,7 @@ setLanguage(initialLanguage);
       function clearIntervals() {
         if (spawnTimer) { window.clearInterval(spawnTimer); spawnTimer = null; }
         if (flowerSpawnTimer) { window.clearInterval(flowerSpawnTimer); flowerSpawnTimer = null; }
+        if (letterSpawnTimer) { window.clearInterval(letterSpawnTimer); letterSpawnTimer = null; }
         if (countdownTimer) { window.clearInterval(countdownTimer); countdownTimer = null; }
       }
       function finishGame() {
@@ -1516,6 +1600,89 @@ setLanguage(initialLanguage);
         layer.appendChild(flower);
       }
 
+      function collectChanalaiLetter(letter, button) {
+        if (!running || gameOver || collectedLetters.length >= CHANALAI_LETTERS.length) return;
+        const missing = getMissingChanalaiLetters();
+        const index = missing.indexOf(letter);
+        if (index < 0) return;
+        collectedLetters.push(letter);
+        button.classList.add("collected");
+        button.disabled = true;
+        updateChanalaiPanel();
+        statusEl.textContent = words().letterCaught.replace("{letter}", letter);
+        window.setTimeout(() => button.remove(), 480);
+      }
+
+      function spawnChanalaiLetter() {
+        if (!running || gameOver || collectedLetters.length >= CHANALAI_LETTERS.length) return;
+        if (layer.querySelectorAll(".falling-chanalai-letter:not(.collected)").length >= 2) return;
+        const missing = getMissingChanalaiLetters();
+        if (!missing.length) return;
+        const letter = missing[Math.floor(Math.random() * missing.length)];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "falling-chanalai-letter";
+        button.textContent = letter;
+        button.setAttribute("aria-label", "Collect letter " + letter + " for the CHANALAI power bonus");
+        const size = window.innerWidth <= 700 ? 39 : 44;
+        // Keep the right-side collection panel clear so every falling letter remains tappable.
+        const reservedRight = window.innerWidth <= 700 ? 138 : 170;
+        const maxLeft = Math.max(24, window.innerWidth - size - reservedRight);
+        button.style.left = (12 + Math.random() * Math.max(1, maxLeft - 12)) + "px";
+        button.style.animationDuration = (7.0 + Math.random() * 1.8).toFixed(2) + "s";
+        button.addEventListener("pointerdown", event => {
+          if (event.button !== 0) return;
+          event.preventDefault();
+          button.click();
+        }, { passive: false });
+        button.addEventListener("click", () => collectChanalaiLetter(letter, button));
+        button.addEventListener("animationend", event => {
+          if (event.animationName === "chanalaiLetterDrop" && !button.classList.contains("collected")) button.remove();
+        }, { once: true });
+        layer.appendChild(button);
+      }
+
+      function blastPrizeGifts() {
+        if (!running || gameOver || collectedLetters.length < CHANALAI_LETTERS.length) return;
+        const prizes = Array.from(layer.querySelectorAll(".falling-gift:not(.opened):not(.bomb-gift)")).filter(gift => {
+          const rect = gift.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < window.innerHeight;
+        });
+        if (!prizes.length) {
+          if (powerPanelStatus) powerPanelStatus.textContent = words().blastEmpty;
+          return;
+        }
+        let bonusPoints = 0;
+        prizes.forEach(gift => {
+          const points = Number(gift.dataset.points || (gift.classList.contains("large") ? 3 : 1));
+          bonusPoints += points;
+          const rect = gift.getBoundingClientRect();
+          const burst = document.createElement("div");
+          burst.className = "gift-blast-burst";
+          burst.style.left = (rect.left + rect.width / 2) + "px";
+          burst.style.top = (rect.top + rect.height / 2) + "px";
+          const icon = document.createElement("span");
+          icon.textContent = "💥";
+          const value = document.createElement("b");
+          value.textContent = "+" + points;
+          burst.append(icon, value);
+          layer.appendChild(burst);
+          gift.remove();
+          window.setTimeout(() => burst.remove(), 900);
+        });
+        score += bonusPoints;
+        updateScore();
+        const flash = document.createElement("div");
+        flash.className = "screen-blast-flash";
+        layer.appendChild(flash);
+        window.setTimeout(() => flash.remove(), 600);
+        collectedLetters = [];
+        updateChanalaiPanel();
+        statusEl.textContent = words().blasted.replace("{points}", String(bonusPoints));
+      }
+
+      if (powerBlastButton) powerBlastButton.addEventListener("click", blastPrizeGifts);
+
       function spawnGift() {
         if (!running || gameOver) return;
         const large = Math.random() < 0.28;
@@ -1548,6 +1715,7 @@ setLanguage(initialLanguage);
         const isBomb = Math.random() < 0.28;
         const wrapper = document.createElement("div");
         wrapper.className = "falling-gift " + (large ? "large" : "small") + (isBomb ? " bomb-gift" : "");
+        wrapper.dataset.points = String(points);
         wrapper.style.left = chosenLeft + "px";
         const difficulty = Math.min(1, elapsedSeconds / ROUND_SECONDS);
         // Starts around 9.2–10.8s, then gradually speeds up to 5.2–6.8s.
@@ -1620,15 +1788,21 @@ setLanguage(initialLanguage);
           gameOver = false;
           hasStarted = true;
           scoreSaved = false;
+          collectedLetters = [];
           if (scoreForm) scoreForm.hidden = true;
           layer.replaceChildren();
+          updateChanalaiPanel();
           updateScore();
           updateTimer();
         }
         if (remaining <= 0) return;
         running = true;
         updateButton();
-        layer.querySelectorAll(".falling-gift,.falling-time-flower").forEach(item => item.style.animationPlayState = "running");
+        layer.querySelectorAll(".falling-gift,.falling-time-flower,.falling-chanalai-letter").forEach(item => item.style.animationPlayState = "running");
+        if (!letterSpawnTimer) {
+          spawnChanalaiLetter();
+          letterSpawnTimer = window.setInterval(spawnChanalaiLetter, 3900);
+        }
         if (!spawnTimer) spawnTimer = window.setInterval(() => {
           const difficulty = Math.min(1, elapsedSeconds / ROUND_SECONDS);
           const spawnChance = 0.62 + difficulty * 0.38;
@@ -1649,7 +1823,7 @@ setLanguage(initialLanguage);
       function pauseGame() {
         running = false;
         updateButton();
-        layer.querySelectorAll(".falling-gift,.falling-time-flower").forEach(item => item.style.animationPlayState = "paused");
+        layer.querySelectorAll(".falling-gift,.falling-time-flower,.falling-chanalai-letter").forEach(item => item.style.animationPlayState = "paused");
         clearIntervals();
         statusEl.textContent = words().paused;
       }
@@ -1683,11 +1857,12 @@ setLanguage(initialLanguage);
       updateScore();
       updateTimer();
       setLanguage(language);
+      updateChanalaiPanel();
       renderLeaderboard();
       // Start immediately on page load; the button is now only Pause / Resume / Play Again.
       startGame();
     })();
   </script>
-<script type="module" src="./firebase-leaderboard.js?v=20261227-readallfix2"></script>
+<script type="module" src="./firebase-leaderboard.js?v=20261227-chanalai-power1"></script>
 </body>
 </html>
