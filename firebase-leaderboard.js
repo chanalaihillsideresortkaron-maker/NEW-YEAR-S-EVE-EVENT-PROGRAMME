@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast, get } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
-import { firebaseConfig } from "./firebase-config.js?v=20261227-top10verify";
+import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+import { firebaseConfig } from "./firebase-config.js?v=20261227-readallfix2";
 
 // New Year 2027 uses its own path. Existing Christmas scores at /scores remain untouched.
 const SCORE_PATH = "new-year-2027/scores";
@@ -47,14 +47,20 @@ if (!configured) {
       emitStatus("error");
     });
 
-    const topQuery = query(ref(db, SCORE_PATH), orderByChild("score"), limitToLast(10));
+    const scoresRef = ref(db, SCORE_PATH);
     const rowsFromSnapshot = snapshot => {
       const rows = [];
-      snapshot.forEach(child => rows.push(child.val()));
+      snapshot.forEach(child => {
+        const record = child.val();
+        if (record && Number.isFinite(Number(record.score)) && Number(record.score) >= 0) {
+          rows.push(record);
+        }
+      });
       rows.sort((a, b) => Number(b.score) - Number(a.score) || Number(a.createdAt || 0) - Number(b.createdAt || 0));
       return rows.slice(0, 10);
     };
-    onValue(topQuery, snapshot => {
+    // Read all New Year scores and sort locally. This avoids requiring an RTDB .indexOn query.
+    onValue(scoresRef, snapshot => {
       emitRows(rowsFromSnapshot(snapshot));
       emitStatus("connected");
     }, error => {
@@ -87,7 +93,7 @@ if (!configured) {
         if (savedRecord.uid !== user.uid || Number(savedRecord.score) !== safeScore) {
           throw new Error("Firebase returned a different score than the one submitted");
         }
-        const topSnapshot = await get(topQuery);
+        const topSnapshot = await get(scoresRef);
         emitRows(rowsFromSnapshot(topSnapshot));
         emitStatus("connected");
       },
@@ -100,7 +106,8 @@ if (!configured) {
     };
 
     await authPromise;
-    emitStatus("connected");
+    // The database listener above is the source of truth for connection status.
+    // Do not mark the leaderboard connected just because authentication succeeded.
   } catch (error) {
     console.error("Firebase New Year initialization failed:", error);
     emitStatus("error");
